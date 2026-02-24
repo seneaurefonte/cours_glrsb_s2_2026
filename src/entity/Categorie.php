@@ -2,6 +2,8 @@
 class Categorie{
     private string|null $code;
     private string|null $libelle;
+    private int $id;
+    private static int $cpte=0;
 
     public function __construct(string|null $code=null,string|null $libelle=null)
     {
@@ -12,6 +14,7 @@ class Categorie{
          if ($libelle!=null) {
             $this->setLibelle($code);
         }
+        $this->id=++Categorie::$cpte;
 
     }
     /**
@@ -62,6 +65,22 @@ class Categorie{
 
     public function __toString()
     {
-       return "Code: ".$this->code." Libelle : ".$this->libelle."\n";
+       return "ID: ".$this->id. " Code: ".$this->code." Libelle : ".$this->libelle."\n";
     }
+
+    /**
+     * Get the value of id
+     */
+    public function getId(): int
+    {
+        return $this->id;
+    }
+
+     public static function getCpte(): int
+    {
+        return Categorie::$cpte;
+    }
+
+
+    
 }

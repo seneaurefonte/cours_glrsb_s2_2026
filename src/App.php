@@ -11,19 +11,36 @@ require_once __DIR__."/entity/Categorie.php";
 require_once __DIR__."/services/CategorieService.php";
 require_once __DIR__."/views/CategorieView.php";
 class App{
-     private \CategorieService $categorieService;
-      private \CategorieView $categorieView;
-      public function __construct()
+    
+      private function __construct()
       {
-             $this->categorieService =new \CategorieService();
-             $this->categorieView =new \CategorieView();
+            
 
       }
 
-      public function principlal(){
+      public  static function principlal(){
        do {
-              echo "1-Ajouter";
+                 echo "1-Ajouter\n";
+                 echo "2-Afficher\n";
               $choix=readline("Entrer le choix");
+
+              switch ($choix) {
+                     case '1':
+                       $categorie=  CategorieView::saisieCategorie();
+                       CategorieService::addCategorie($categorie);
+                            break;
+
+                     case '2':
+                            # code...
+                        $categories= CategorieService::getAllCategories();
+                        CategorieView::afficheCategories($categories);
+
+                            break;
+                     
+                     default:
+                            # code...
+                            break;
+              }
 
        } while ($choix != 5);
         
@@ -31,4 +48,6 @@ class App{
 
       }
 }
+
+App::principlal();
 

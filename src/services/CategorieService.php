@@ -1,15 +1,18 @@
 <?php 
 require_once dirname(__DIR__)."/entity/Categorie.php";
 class CategorieService{
-    private array $categories=[];
-
-    public function addCategorie(\Categorie $categorie){
-        $this->categories[]=$categorie;
+    private static array $categories=[];
+    private function __construct()
+    {
+       
+    }
+    public static function addCategorie(\Categorie $categorie){
+       CategorieService::$categories[]=$categorie;
 
     }
 
-    public function getAllCategories():array
+    public static function getAllCategories():array
     {
-       return  $this->categories;
+       return   CategorieService::$categories;
     }
 }
